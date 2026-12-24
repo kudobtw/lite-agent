@@ -1,0 +1,46 @@
+[project]
+name = "lite-agent"
+version = "1.0.0"
+description = "A lightweight personal AI agent that lives in your chats."
+authors = [
+    { name = "Kudo", email="373297948+kudobtw@users.noreply.github.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "aiogram>=3.34.0",
+    "boltons>=26.2.0",
+    "ddgs>=9.16.1",
+    "discord-py>=2.7.1",
+    "loguru>=0.8.0",
+    "openai>=3.71.0",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+    "questionary>=2.1.1",
+    "rich>=15.0.0",
+    "tiktoken>=0.14.0",
+    "typer>=0.29.5",
+]
+
+[project.scripts]
+lite-agent = "lite_agent.modules.cli.app:app"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.414",
+    "ruff>=0.17.7",
+]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+extend-select = ["I", "UP", "B"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
